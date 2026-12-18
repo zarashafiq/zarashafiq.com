@@ -339,7 +339,7 @@
         <a href="https://github.com/zarashafiq" target="_blank" rel="noopener">github</a>
         <a href="/resume.pdf" target="_blank" rel="noopener">resume</a>
       </div>
-      <div class="available">Open to senior QA / SDET roles · <span class="loc">Remote or Islamabad</span></div>
+      <div class="available">Open to senior QA / SDET roles · <span class="loc">Remote, Islamabad or UAE</span></div>
     </div>
   </aside>
 
@@ -349,7 +349,7 @@
       <div class="block-head"><span class="num">01</span><h2>About</h2></div>
       <p class="lead">I started in mobile development, decided I preferred <span class="mark">breaking things to building them</span>, and have been doing QA ever since.</p>
       <div class="about-body">
-        <p>I've worked across regulated healthcare, a connected EdTech ecosystem of six products spanning web, Android, and touchscreen hardware, and currently I'm the only QA at an AI startup, across three products: an AI people-search platform, a meeting transcriber, and a virtual office app. I own test strategy, automation, and release sign-off for all three.</p>
+        <p>I've worked across regulated healthcare, a connected EdTech ecosystem of six products spanning web, Android, and touchscreen hardware, and then as the only QA at an AI startup, across three products: an AI people-search platform, a meeting transcriber, and a virtual office app. I owned test strategy, automation, and release sign-off for all three. After that I tested the migration of an insurance platform to a new policy system: regression, exploratory testing and retests across quote-to-policy flows.</p>
         <p>The work I find most interesting is the kind where the UI looks fine, the dev tested it in staging, and somewhere underneath the math doesn't add up.</p>
         <p class="personal">Outside of work, I write fiction. Usually about people stuck in places they can't leave.</p>
       </div>
@@ -396,7 +396,7 @@
           <p>Solo QA on a new Electron-based virtual office product. One of the meeting rooms routes through a production dialer for sales calls and customer demos. Customers were starting to ask how many concurrent dialer sessions the room could support. Internally, no one had a real answer.</p>
           <p>Testing with real dialers at scale would have been expensive: real phone numbers, real per-minute call costs, real load on the dialer provider. My local machine also had hardware limits, so I couldn't just spin up more instances locally.</p>
           <p>I worked through the test design in pieces. First, I substituted screen-share-with-sound for the real dialer. Both flow through the same LiveKit publisher pipeline under the hood, so the load on the backend would be equivalent without the per-call cost. Next, I moved off my local machine onto GitHub Actions runners to get past the hardware limits (36 runners in parallel). Then I asked the dev team to add a flag that allowed multiple instances of the app to run on the same machine, so a single runner could carry more than one user. Finally, I ran the test under realistic 3-window load (workspace + dialer + meeting room running simultaneously per instance), so the numbers reflected actual user behavior, not a synthetic baseline.</p>
-          <p>Verified 33 concurrent screen-share-with-sound publishers under production-equivalent load. The product team had a real number to give to customers, and a real understanding of where capacity actually sat (higher than the team had assumed). The setup is reusable, so when engineering ships changes to the real-time layer we can re-run the test instead of guessing.</p>
+          <p>Verified 33 concurrent screen-share-with-sound publishers under production-equivalent load. The product team had a real number to give to customers, and a real understanding of where capacity actually sat (higher than the team had assumed). The setup is reusable, so when engineering ships changes to the real-time layer the test can be re-run instead of guessing.</p>
 
           <div class="diagram">
             <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" font-family="JetBrains Mono, monospace">
@@ -456,7 +456,7 @@
         <div class="case-meta"><span class="id">CASE 04</span><span class="dot">&middot;</span><span>AI Search</span><span class="dot">&middot;</span><span>2026</span></div>
         <h3>Making a non-deterministic AI search testable</h3>
         <div class="case-body">
-          <p>Our flagship product is an AI people search. The core problem for QA: the same query doesn't return the same results twice. Standard assertions are useless against that. For a while, "the results look off" bugs were impossible to file properly, because nobody could say what the results were supposed to be.</p>
+          <p>The flagship product was an AI people search. The core problem for QA: the same query doesn't return the same results twice. Standard assertions are useless against that. For a while, "the results look off" bugs were impossible to file properly, because nobody could say what the results were supposed to be.</p>
           <p>I built the evaluation practice from nothing. First a golden dataset: a fixed set of queries where we agreed, human-verified, what good results look like. Then repeat-run measurement: fire the same query many times and measure how much the output moves. That second part produced the number that changed the conversation, because the same query was swinging 4x in result count between runs. Non-reproducibility stopped being a feeling and became a measured defect.</p>
           <p>The worst find came from the same setup: a P0 where a query silently returned 0 results when the identical query had just returned 329. No error, nothing telling the user why. Those findings fed a pipeline rebuild, 20+ fixes verified against my test plan, and the golden set became a permanent gate: a model or prompt change now fails an eval instead of surprising a customer.</p>
 
@@ -645,7 +645,7 @@ test(<span class="s">'two users in Power House, host shares screen with sound'</
     <section class="block reveal" id="learning">
       <div class="block-head"><span class="num">—</span><h2>Tools I&rsquo;ve Built &amp; What&rsquo;s Next</h2></div>
       <div class="learning">
-        <p>The AI testing stopped being manual this year. I now maintain two open-source projects that came straight out of the day job:</p>
+        <p>The AI testing stopped being manual this year. I now maintain two open-source projects that came straight out of that work:</p>
         <ul>
           <li><a href="https://github.com/zarashafiq/playwright-flake-triage" target="_blank" rel="noopener"><strong>playwright-flake-triage</strong></a> &mdash; reads Playwright's JSON report and groups failures by root cause across 9 categories, so a hundred red tests become five or six real problems. CLI, MCP server, and Claude Code skill, on npm. Built after weeks of hitting retry on a "flaky" test that turned out to be a real ordering bug.</li>
           <li><a href="https://github.com/zarashafiq/qa-portfolio" target="_blank" rel="noopener"><strong>qa-portfolio</strong></a> &mdash; the eval harness and red-team suite described above, plus Playwright multi-user patterns, runnable end to end.</li>
